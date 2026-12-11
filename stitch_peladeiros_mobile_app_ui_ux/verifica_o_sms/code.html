@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="pt"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificação SMS — Peladeiros</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#087F14',
+        'on-brand-green': '#FFFFFF',
+        'status-proposed': '#1D63DC',
+        'on-status-proposed': '#FFFFFF',
+        'status-proposed-container': '#EDF3FC',
+        'on-status-proposed-container': '#134296',
+        'status-confirmed': '#087F14',
+        'on-status-confirmed': '#FFFFFF',
+        'status-confirmed-container': '#EBF7ED',
+        'on-status-confirmed-container': '#054F0D',
+        'status-completed': '#5A6056',
+        'on-status-completed': '#FFFFFF',
+        'status-completed-container': '#F2F4F3',
+        'on-status-completed-container': '#2C3229',
+        'status-draw': '#A16207',
+        'on-status-draw': '#FFFFFF',
+        'status-draw-container': '#FDF6E9',
+        'on-status-draw-container': '#713F12',
+        'status-cancelled': '#BA1A1A',
+        'on-status-cancelled': '#FFFFFF',
+        'status-cancelled-container': '#FDECEC',
+        'on-status-cancelled-container': '#93000A',
+        'light-primary': '#00630B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#087F14',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#3F6838',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF7ED',
+        'light-on-secondary-container': '#143817',
+        'light-tertiary': '#9D205F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFECF0',
+        'light-on-tertiary-container': '#640038',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8F7',
+        'light-on-background': '#111814',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F7',
+        'light-surface-container': '#F2F4F3',
+        'light-surface-container-high': '#EAEDEB',
+        'light-surface-container-highest': '#E0E4E1',
+        'light-on-surface': '#111814',
+        'light-surface-variant': '#EAEDEB',
+        'light-on-surface-variant': '#4A524C',
+        'light-outline': '#737C75',
+        'light-outline-variant': '#D5DBD7',
+        'light-inverse-surface': '#2C3229',
+        'light-inverse-on-surface': '#EDF3E5',
+        'light-inverse-primary': '#75DD69',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#75DD69',
+        'dark-on-primary': '#003A03',
+        'dark-primary-container': '#087F14',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A5D398',
+        'dark-on-secondary': '#10380E',
+        'dark-secondary-container': '#285023',
+        'dark-on-secondary-container': '#C7FFB9',
+        'dark-tertiary': '#FFB0CC',
+        'dark-on-tertiary': '#640038',
+        'dark-tertiary-container': '#8A0B50',
+        'dark-on-tertiary-container': '#FFECF0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F150D',
+        'dark-on-background': '#DEE5D7',
+        'dark-surface': '#151B13',
+        'dark-surface-dim': '#0F150D',
+        'dark-surface-bright': '#2A3127',
+        'dark-surface-container-lowest': '#0A1008',
+        'dark-surface-container-low': '#171D15',
+        'dark-surface-container': '#1B2119',
+        'dark-surface-container-high': '#252C23',
+        'dark-surface-container-highest': '#30372D',
+        'dark-on-surface': '#DEE5D7',
+        'dark-surface-variant': '#3F4A3B',
+        'dark-on-surface-variant': '#BECAB7',
+        'dark-outline': '#889483',
+        'dark-outline-variant': '#3F4A3B',
+        'dark-inverse-surface': '#DEE5D7',
+        'dark-inverse-on-surface': '#2C3229',
+        'dark-inverse-primary': '#006E0D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between px-gutter-lg pt-gutter-lg pb-gutter-md">
+      <a href="../auth-login/Entrar.html" data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-brand-green">Código SMS</span>
+      <div class="w-[44px]" aria-hidden="true"></div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pb-32 flex flex-col gap-gutter-xl">
+
+      <!-- Explanation -->
+      <section class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">
+          Verifica o teu número
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Enviámos um código de verificação de 6 dígitos por SMS para <strong id="phone-display" class="text-light-on-surface tabular-nums">+244 923 456 789</strong>.
+        </p>
+        <a href="../auth-login/Entrar.html" data-design-text-token="label-md" class="font-label text-label-md text-brand-green w-fit min-h-[44px] inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          <span>Alterar número de telefone</span>
+        </a>
+      </section>
+
+      <!-- 6-Digit OTP Input -->
+      <form id="otp-form" class="flex flex-col gap-gutter-lg" onsubmit="verifyCode(event)">
+        <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="Código de 6 dígitos">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="4">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="8">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="2">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="9">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="1">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6" class="otp-box min-h-[56px] w-full text-center rounded-md bg-light-surface border border-light-outline-variant font-headline text-headline-md text-light-on-surface tabular-nums focus:border-brand-green focus:ring-1 focus:ring-brand-green" value="6">
+        </div>
+
+        <!-- Feedback Banners: Error & Success -->
+        <div id="otp-error" role="alert" class="hidden p-gutter-md rounded-lg bg-status-cancelled-container text-on-status-cancelled-container flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Código inválido. Verifica os 6 dígitos e tenta novamente.</span>
+        </div>
+
+        <div id="otp-success" role="status" class="hidden p-gutter-md rounded-lg bg-status-confirmed-container text-on-status-confirmed-container flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Número verificado com sucesso! A redirecionar...</span>
+        </div>
+
+        <!-- Resend Countdown & Action -->
+        <div class="flex items-center justify-between p-gutter-md rounded-lg bg-light-surface-container-low">
+          <span id="countdown-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Reenviar código em 00:45
+          </span>
+          <button type="button" id="resend-btn" onclick="resendCode()" disabled class="min-h-[44px] px-gutter-md rounded-md font-label text-label-md text-light-on-surface-variant cursor-not-allowed">
+            Reenviar código
+          </button>
+        </div>
+      </form>
+
+    </main>
+
+    <!-- Fixed Bottom Verify Button -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface border-t border-light-outline-variant p-gutter-lg z-20">
+      <button type="submit" form="otp-form" id="verify-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-xl rounded-lg bg-brand-green text-on-brand-green font-label hover:bg-light-primary transition-colors duration-state-change">
+        <span id="verify-label" data-design-text-token="label-lg" class="font-label text-label-lg">Verificar</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode') || 'register';
+    const phone = params.get('phone');
+    if (phone) document.getElementById('phone-display').textContent = phone;
+
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        document.getElementById('otp-error').classList.add('hidden');
+        if (box.value.length === 1 && idx < boxes.length - 1) boxes[idx + 1].focus();
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+      });
+    });
+
+    let seconds = 45;
+    const timer = setInterval(() => {
+      seconds--;
+      const cd = document.getElementById('countdown-text');
+      const btn = document.getElementById('resend-btn');
+      if (seconds <= 0) {
+        clearInterval(timer);
+        cd.textContent = 'Não recebeste o SMS?';
+        btn.disabled = false;
+        btn.className = 'min-h-[44px] px-gutter-md rounded-md font-label text-label-md text-brand-green hover:bg-status-confirmed-container';
+      } else {
+        cd.textContent = 'Reenviar código em 00:' + String(seconds).padStart(2, '0');
+      }
+    }, 1000);
+
+    function resendCode() {
+      document.getElementById('countdown-text').textContent = 'Novo código enviado por SMS!';
+    }
+
+    function verifyCode(e) {
+      e.preventDefault();
+      const code = boxes.map((b) => b.value).join('');
+      if (code.length < 6 || code === '000000') {
+        document.getElementById('otp-error').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('verify-label').textContent = 'A verificar...';
+      setTimeout(() => {
+        document.getElementById('otp-success').classList.remove('hidden');
+        setTimeout(() => {
+          if (mode === 'login') {
+            window.location.href = '../match-management/Confrontos.html';
+          } else {
+            window.location.href = '../auth-account-type/TipoDeConta.html';
+          }
+        }, 600);
+      }, 450);
+    }
+  </script>
+
+
+</body></html>

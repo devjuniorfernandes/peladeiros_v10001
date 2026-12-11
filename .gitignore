@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+
+# API
+peladeiros-api/.env
+peladeiros-api/vendor/
+peladeiros-api/node_modules/
+peladeiros-api/public/build/
+peladeiros-api/public/storage
+peladeiros-api/storage/logs/*.log
+peladeiros-api/database/*.sqlite
+
+# Mobile
+peladeiros-mobile/.dart_tool/
+peladeiros-mobile/build/
+peladeiros-mobile/.flutter-plugins
+peladeiros-mobile/.flutter-plugins-dependencies
+peladeiros-mobile/.idea/

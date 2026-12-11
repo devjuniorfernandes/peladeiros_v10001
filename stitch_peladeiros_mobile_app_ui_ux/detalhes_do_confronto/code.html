@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="pt"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Confronto — Peladeiros</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#087F14',
+        'on-brand-green': '#FFFFFF',
+        'status-proposed': '#1D63DC',
+        'on-status-proposed': '#FFFFFF',
+        'status-proposed-container': '#EDF3FC',
+        'on-status-proposed-container': '#134296',
+        'status-confirmed': '#087F14',
+        'on-status-confirmed': '#FFFFFF',
+        'status-confirmed-container': '#EBF7ED',
+        'on-status-confirmed-container': '#054F0D',
+        'status-completed': '#5A6056',
+        'on-status-completed': '#FFFFFF',
+        'status-completed-container': '#F2F4F3',
+        'on-status-completed-container': '#2C3229',
+        'status-draw': '#A16207',
+        'on-status-draw': '#FFFFFF',
+        'status-draw-container': '#FDF6E9',
+        'on-status-draw-container': '#713F12',
+        'status-cancelled': '#BA1A1A',
+        'on-status-cancelled': '#FFFFFF',
+        'status-cancelled-container': '#FDECEC',
+        'on-status-cancelled-container': '#93000A',
+        'light-primary': '#00630B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#087F14',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#3F6838',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF7ED',
+        'light-on-secondary-container': '#143817',
+        'light-tertiary': '#9D205F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFECF0',
+        'light-on-tertiary-container': '#640038',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8F7',
+        'light-on-background': '#111814',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F7',
+        'light-surface-container': '#F2F4F3',
+        'light-surface-container-high': '#EAEDEB',
+        'light-surface-container-highest': '#E0E4E1',
+        'light-on-surface': '#111814',
+        'light-surface-variant': '#EAEDEB',
+        'light-on-surface-variant': '#4A524C',
+        'light-outline': '#737C75',
+        'light-outline-variant': '#D5DBD7',
+        'light-inverse-surface': '#2C3229',
+        'light-inverse-on-surface': '#EDF3E5',
+        'light-inverse-primary': '#75DD69',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#75DD69',
+        'dark-on-primary': '#003A03',
+        'dark-primary-container': '#087F14',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A5D398',
+        'dark-on-secondary': '#10380E',
+        'dark-secondary-container': '#285023',
+        'dark-on-secondary-container': '#C7FFB9',
+        'dark-tertiary': '#FFB0CC',
+        'dark-on-tertiary': '#640038',
+        'dark-tertiary-container': '#8A0B50',
+        'dark-on-tertiary-container': '#FFECF0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F150D',
+        'dark-on-background': '#DEE5D7',
+        'dark-surface': '#151B13',
+        'dark-surface-dim': '#0F150D',
+        'dark-surface-bright': '#2A3127',
+        'dark-surface-container-lowest': '#0A1008',
+        'dark-surface-container-low': '#171D15',
+        'dark-surface-container': '#1B2119',
+        'dark-surface-container-high': '#252C23',
+        'dark-surface-container-highest': '#30372D',
+        'dark-on-surface': '#DEE5D7',
+        'dark-surface-variant': '#3F4A3B',
+        'dark-on-surface-variant': '#BECAB7',
+        'dark-outline': '#889483',
+        'dark-outline-variant': '#3F4A3B',
+        'dark-inverse-surface': '#DEE5D7',
+        'dark-inverse-on-surface': '#2C3229',
+        'dark-inverse-primary': '#006E0D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between px-gutter-lg pt-gutter-lg pb-gutter-md">
+      <a href="../match-management/Confrontos.html" data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="icon" aria-label="Voltar aos confrontos" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Detalhes do Confronto</h1>
+      <button type="button" onclick="openCancelDialog()" aria-label="Cancelar partida" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface-variant hover:bg-status-cancelled-container hover:text-status-cancelled">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_vert</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pb-32 flex flex-col gap-gutter-lg">
+
+      <!-- Match Lifecycle Stepper + Status Pill -->
+      <section class="p-gutter-lg rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estado do Confronto</span>
+          <span id="status-badge" role="status" class="px-gutter-md py-gutter-xs rounded-full bg-status-proposed text-on-status-proposed">
+            <span id="status-label" data-design-text-token="label-sm" class="font-label text-label-sm">Proposto</span>
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs text-center">
+          <div id="step-proposto" class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-full h-1.5 rounded-full bg-status-proposed"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Proposto</span>
+          </div>
+          <div id="step-confirmado" class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-full h-1.5 rounded-full bg-light-outline-variant"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Confirmado</span>
+          </div>
+          <div id="step-realizado" class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-full h-1.5 rounded-full bg-light-outline-variant"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Realizado</span>
+          </div>
+          <div id="step-concluido" class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-full h-1.5 rounded-full bg-light-outline-variant"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Concluído</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Matchup Hero Card -->
+      <section class="p-gutter-lg rounded-lg bg-status-proposed-container flex items-center justify-between gap-gutter-sm">
+        <a href="../team-profile/PerfilDaEquipa.html" class="flex flex-col items-center gap-gutter-xs flex-1 text-center">
+          <svg viewBox="0 0 64 74" class="w-14 h-16" aria-hidden="true">
+            <path d="M32 3L59 13V35C59 52 47.5 66 32 71C16.5 66 5 52 5 35V13L32 3Z" fill="#111814" stroke="#FFFFFF" stroke-width="2.5"></path>
+            <path d="M8 29H56V39H8Z" fill="#087F14"></path>
+            <circle cx="32" cy="40" r="10" fill="#FFFFFF"></circle>
+            <circle cx="32" cy="40" r="4.5" fill="#111814"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Peladeiros FC</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Anfitrião</span>
+        </a>
+
+        <div id="score-box" class="flex flex-col items-center gap-gutter-xs">
+          <span id="score-display" data-design-text-token="headline-md" class="font-headline text-headline-md px-gutter-md py-gutter-xs rounded-sm bg-brand-green text-on-brand-green tabular-nums">VS</span>
+        </div>
+
+        <a href="../team-profile/PerfilDaEquipa.html" class="flex flex-col items-center gap-gutter-xs flex-1 text-center">
+          <svg viewBox="0 0 64 74" class="w-14 h-16" aria-hidden="true">
+            <path d="M32 3L59 13V35C59 52 47.5 66 32 71C16.5 66 5 52 5 35V13L32 3Z" fill="#1D63DC" stroke="#FFFFFF" stroke-width="2.5"></path>
+            <circle cx="32" cy="42" r="11" fill="#FFFFFF"></circle>
+            <circle cx="32" cy="42" r="5" fill="#1D63DC"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kilamba FC</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Convidado</span>
+        </a>
+      </section>
+
+      <!-- Match Information Details -->
+      <section class="rounded-lg border border-light-outline-variant bg-light-surface divide-y divide-light-outline-variant">
+        <div class="p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[22px] text-brand-green" aria-hidden="true">calendar_month</span>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Data e Hora</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">10 Dez 2026 • 20h00</p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[22px] text-brand-green" aria-hidden="true">stadium</span>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Campo</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Campo do Kilamba, Luanda</p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[22px] text-brand-green" aria-hidden="true">mail</span>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Informação do Convite</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Enviado por Peladeiros FC para Kilamba FC</p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[22px] text-brand-green" aria-hidden="true">date_range</span>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dias Alternativos</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Quarta, Sexta e Sábado</p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[22px] text-brand-green mt-0.5" aria-hidden="true">notes</span>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Observações</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Jogo amigável de 7 contra 7. Levar coletes verdes e azuis e chegar 15 minutos antes.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Contextual Action Bar -->
+    <div id="action-dock" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface border-t border-light-outline-variant p-gutter-lg flex items-center gap-gutter-sm z-20">
+      <button type="button" onclick="openCancelDialog()" class="flex-1 min-h-[48px] rounded-lg bg-status-cancelled-container text-on-status-cancelled-container font-label text-label-md">
+        <span data-design-text-token="label-md">Recusar</span>
+      </button>
+      <button type="button" onclick="advanceLifecycle()" id="primary-action-btn" class="flex-[2] min-h-[48px] rounded-lg bg-brand-green text-on-brand-green font-label text-label-lg">
+        <span id="primary-action-label" data-design-text-token="label-lg">Aceitar Convite</span>
+      </button>
+    </div>
+
+    <!-- Confirmation Dialog for Cancellation -->
+    <div id="cancel-dialog" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-light-scrim/50 z-40 flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-[340px] bg-light-surface rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Cancelar Partida?</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Esta acção altera o estado do confronto para Cancelado e notifica a equipa adversária.
+        </p>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="closeCancelDialog()" class="flex-1 min-h-[44px] rounded-lg bg-light-surface-container text-light-on-surface font-label text-label-md">Voltar</button>
+          <button type="button" onclick="confirmCancel()" class="flex-1 min-h-[44px] rounded-lg bg-status-cancelled text-on-status-cancelled font-label text-label-md">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let state = 'proposto'; // proposto -> confirmado -> realizado -> concluido
+
+    function advanceLifecycle() {
+      const badge = document.getElementById('status-badge');
+      const label = document.getElementById('status-label');
+      const btnLabel = document.getElementById('primary-action-label');
+      const score = document.getElementById('score-display');
+
+      if (state === 'proposto') {
+        state = 'confirmado';
+        badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed';
+        label.textContent = 'Confirmado';
+        document.querySelector('#step-confirmado div').className = 'w-full h-1.5 rounded-full bg-status-confirmed';
+        btnLabel.textContent = 'Registar Resultado';
+      } else if (state === 'confirmado') {
+        state = 'realizado';
+        badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed';
+        label.textContent = 'Realizado';
+        score.textContent = '3 – 1';
+        document.querySelector('#step-realizado div').className = 'w-full h-1.5 rounded-full bg-status-completed';
+        btnLabel.textContent = 'Confirmar Resultado (3 – 1)';
+      } else if (state === 'realizado') {
+        state = 'concluido';
+        badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed';
+        label.textContent = 'Concluído';
+        document.querySelector('#step-concluido div').className = 'w-full h-1.5 rounded-full bg-status-confirmed';
+        document.getElementById('action-dock').style.display = 'none';
+      }
+    }
+
+    function openCancelDialog() {
+      document.getElementById('cancel-dialog').classList.remove('hidden');
+    }
+
+    function closeCancelDialog() {
+      document.getElementById('cancel-dialog').classList.add('hidden');
+    }
+
+    function confirmCancel() {
+      closeCancelDialog();
+      const badge = document.getElementById('status-badge');
+      const label = document.getElementById('status-label');
+      badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-status-cancelled text-on-status-cancelled';
+      label.textContent = 'Cancelado';
+      document.getElementById('action-dock').style.display = 'none';
+    }
+  </script>
+
+
+</body></html>
